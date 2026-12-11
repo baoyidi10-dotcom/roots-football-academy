@@ -431,6 +431,7 @@ nav{
 
 /* ---------- VIDEOS ---------- */
 .vid-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.vid-grid[hidden]{display:none}
 @media(min-width:640px){.vid-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1040px){.vid-grid{grid-template-columns:repeat(4,1fr)}}
 .on-dark .vid-grid{background:var(--line-dark);border-color:var(--line-dark)}
@@ -438,6 +439,10 @@ nav{
 .on-dark .vid-card{background:var(--green)}
 .vid-card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--green2);display:block}
 .vid-card.wide video{aspect-ratio:16/9}
+@media(min-width:640px){
+  #vp-japan .vid-card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(200px,1fr);align-items:center;padding:0}
+  #vp-japan .vid-card.wide .vid-cap{padding:24px}
+}
 .vid-cap{padding:14px 16px 0}
 .vid-cap b{display:block;font-size:.9rem;color:var(--green);font-weight:800}
 .on-dark .vid-cap b{color:var(--gold2)}
@@ -892,11 +897,21 @@ footer{background:var(--green2);color:rgba(244,241,232,.68);padding:clamp(40px,5
     </div>
 
     <div class="vid-tabs rv" role="tablist">
-      <button class="vid-tab" role="tab" aria-selected="true" data-panel="vp-spain"><span class="zh">西班牙之旅</span><span class="en">The Spain Tour</span></button>
+      <button class="vid-tab" role="tab" aria-selected="true" data-panel="vp-japan"><span class="zh">日本之旅</span><span class="en">The Japan Tour</span></button>
+      <button class="vid-tab" role="tab" aria-selected="false" data-panel="vp-spain"><span class="zh">西班牙之旅</span><span class="en">The Spain Tour</span></button>
       <button class="vid-tab" role="tab" aria-selected="false" data-panel="vp-china"><span class="zh">广州基地训练</span><span class="en">Guangzhou Training</span></button>
     </div>
 
-    <div class="vid-grid rv" id="vp-spain">
+    <div class="vid-grid rv" id="vp-japan">
+      <div class="vid-card wide"><video controls preload="none" playsinline poster="images/poster-japan-champions.jpg"><source src="videos/japan-champions.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">冠军时刻</span><span class="en">Champions!</span></b><small><span class="zh">首届 Jamboree 国际杯</span><span class="en">Jamboree International Cup · First Edition</span></small></div></div>
+      <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-japan-8.jpg"><source src="videos/japan-8.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">日本之旅启程</span><span class="en">The Journey Begins</span></b><small><span class="zh">出发前往冲绳</span><span class="en">On the way to Okinawa</span></small></div></div>
+      <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-japan-15.jpg"><source src="videos/japan-15.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">探索冲绳</span><span class="en">Exploring Okinawa</span></b><small><span class="zh">球场之外的旅程</span><span class="en">Beyond the pitch</span></small></div></div>
+      <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-japan-33.jpg"><source src="videos/japan-33.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">冲绳赛场</span><span class="en">On the Pitch</span></b><small><span class="zh">日本之旅 · 比赛瞬间</span><span class="en">Japan tour · Match moments</span></small></div></div>
+      <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-japan-42.jpg"><source src="videos/japan-42.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">比赛与庆祝</span><span class="en">Match and Celebration</span></b><small><span class="zh">Jamboree 国际杯</span><span class="en">Jamboree International Cup</span></small></div></div>
+      <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-japan-highlights.jpg"><source src="videos/japan-highlights.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">日本精彩瞬间</span><span class="en">Japan Highlights</span></b><small><span class="zh">Roots 冲绳之旅</span><span class="en">Roots in Okinawa</span></small></div></div>
+    </div>
+
+    <div class="vid-grid rv" id="vp-spain" hidden>
       <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-journey.jpg"><source src="videos/clip-journey.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">出征之旅</span><span class="en">The Journey</span></b><small><span class="zh">机场 · 巴士 · 酒店</span><span class="en">Airport · Bus · Hotel</span></small></div></div>
       <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-behind.jpg"><source src="videos/clip-behind.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">幕后花絮</span><span class="en">Behind The Scenes</span></b><small><span class="zh">更衣室 · 出场</span><span class="en">Locker Room · Walkout</span></small></div></div>
       <div class="vid-card"><video controls preload="none" playsinline poster="images/poster-matchday.jpg"><source src="videos/clip-matchday.mp4" type="video/mp4"></video><div class="vid-cap"><b><span class="zh">比赛日</span><span class="en">Match Day</span></b><small><span class="zh">MICFootball7 实战</span><span class="en">MICFootball7 Action</span></small></div></div>
@@ -1137,13 +1152,14 @@ footer{background:var(--green2);color:rgba(244,241,232,.68);padding:clamp(40px,5
     tab.addEventListener("click", function(){
       tabs.forEach(function(t){
         t.setAttribute("aria-selected","false");
-        document.getElementById(t.dataset.panel).hidden = true;
+        var oldPanel = document.getElementById(t.dataset.panel);
+        oldPanel.querySelectorAll("video").forEach(function(v){ v.pause(); });
+        oldPanel.hidden = true;
       });
       tab.setAttribute("aria-selected","true");
       var panel = document.getElementById(tab.dataset.panel);
       panel.hidden = false;
       panel.classList.add("in");
-      panel.querySelectorAll("video").forEach(function(v){ v.pause(); });
     });
   });
 
